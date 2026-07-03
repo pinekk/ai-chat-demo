@@ -9,16 +9,16 @@
 直接修改 [backend/config.py](/Users/hxert/Documents/aichat/backend/config.py)：
 
 ```python
-HARDCODED_BASE_URL = "https://api.openai.com/v1"
-HARDCODED_MODEL_NAME = "gpt-4o-mini"
+HARDCODED_BASE_URL = "https://api.deep-think.top"
+HARDCODED_MODEL_NAME = "gpt-5.5"
 HARDCODED_API_KEY = "your-api-key"
 ```
 
 或者复制 `.env.example` 为 `.env`，放在项目根目录或 `backend/` 目录：
 
 ```bash
-OPENAI_BASE_URL=https://api.openai.com/v1
-OPENAI_MODEL_NAME=gpt-4o-mini
+OPENAI_BASE_URL=https://api.deep-think.top
+OPENAI_MODEL_NAME=gpt-5.5
 OPENAI_API_KEY=your-api-key
 ```
 

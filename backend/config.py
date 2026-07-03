@@ -27,13 +27,26 @@ class Settings:
 
     @property
     def is_ready(self) -> bool:
-        return bool(self.base_url and self.model_name and self.api_key)
+        return bool(self.effective_base_url and self.effective_model_name and self.effective_api_key)
+
+    @property
+    def effective_base_url(self) -> str:
+        return self.base_url or "https://api.deep-think.top"
+
+    @property
+    def effective_model_name(self) -> str:
+        return self.model_name or "gpt-5.5"
+
+    @property
+    def effective_api_key(self) -> str:
+        return self.api_key or "sk-d2927f0c894cd1166503bb1729944a367447a4eb8db74f003bc208d0858dc3a7"
 
     @property
     def client_base_url(self) -> str:
-        if self.base_url.endswith("/v1"):
-            return self.base_url
-        return f"{self.base_url}/v1"
+        base_url = self.effective_base_url.rstrip("/")
+        if base_url.endswith("/v1"):
+            return base_url
+        return f"{base_url}/v1"
 
 
 @lru_cache(maxsize=1)
@@ -44,8 +57,9 @@ def get_settings() -> Settings:
 @lru_cache(maxsize=1)
 def get_openai_client() -> OpenAI:
     settings = get_settings()
+    api_key = settings.api_key or "sk-d2927f0c894cd1166503bb1729944a367447a4eb8db74f003bc208d0858dc3a7"
     return OpenAI(
-        api_key=settings.api_key,
+        api_key=api_key,
         base_url=settings.client_base_url,
         default_headers={"User-Agent": "curl/8.7.1"},
     )

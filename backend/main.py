@@ -42,8 +42,8 @@ def health() -> dict[str, object]:
     return {
         "ok": True,
         "configured": settings.is_ready,
-        "base_url": settings.base_url,
-        "model": settings.model_name,
+        "base_url": settings.effective_base_url,
+        "model": settings.effective_model_name,
     }
 
 
@@ -61,7 +61,7 @@ async def chat(payload: ChatRequest) -> ChatResponse:
     try:
         completion = await run_in_threadpool(
             lambda: get_openai_client().chat.completions.create(
-                model=settings.model_name,
+                model=settings.effective_model_name,
                 messages=messages,
             )
         )
@@ -69,4 +69,4 @@ async def chat(payload: ChatRequest) -> ChatResponse:
         raise HTTPException(status_code=502, detail=f"模型请求失败：{exc}") from exc
 
     reply = completion.choices[0].message.content if completion.choices else ""
-    return ChatResponse(reply=reply or "", model=settings.model_name)
+    return ChatResponse(reply=reply or "", model=settings.effective_model_name)
